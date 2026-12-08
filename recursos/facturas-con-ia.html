@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facturas con IA: prompt, columnas y fórmula · IA para tu Negocio</title><link rel="stylesheet" href="../estilo.css">
+<style>pre{background:#F1F5F9;padding:12px;border-radius:8px;white-space:pre-wrap}</style></head>
+<body>
+<h1>De la foto del ticket a la hoja de gastos, sin teclear</h1>
+<p>Material del vídeo de <a href="https://www.youtube.com/@iaparatunegocio_dndm">IA para tu Negocio</a>. Cópialo y pégalo tal cual. Los ejemplos son ficticios.</p>
+<p>📥 <a href="libro-gastos-con-ia.xlsx">Descarga la plantilla del libro de gastos</a> (Excel; ábrela con Google Sheets desde Archivo → Importar).</p>
+
+<h2>1. Columnas de la hoja</h2>
+<pre>Fecha | Proveedor | CIF del proveedor | Número de factura | Base imponible | Tipo de IVA | Cuota de IVA | Total | Tipo de documento | Enlace a la foto | Revisar</pre>
+
+<h2>2. Prompt para el módulo de OpenAI (análisis de imagen)</h2>
+<pre>Eres un asistente contable. Extrae de esta imagen estos datos y responde solo con un JSON con estas claves:
+fecha (AAAA-MM-DD), proveedor, cif, numero_factura, base_imponible, tipo_iva, cuota_iva, total,
+tipo_documento ("ticket" o "factura completa").
+Si un dato no aparece o no se lee con claridad, escribe null. No inventes ningún valor.</pre>
+
+<h2>3. Fórmula de control (columna «Revisar», fila 2)</h2>
+<p>Google Sheets en español:</p>
+<pre>=SI(Y(A2="";B2="";H2="");"";SI(O(A2="";B2="";H2="");"REVISAR";SI(ABS(E2+G2-H2)&gt;0,01;"REVISAR";"OK")))</pre>
+<p>Google Sheets o Excel en inglés:</p>
+<pre>=IF(AND(A2="",B2="",H2=""),"",IF(OR(A2="",B2="",H2=""),"REVISAR",IF(ABS(E2+G2-H2)&gt;0.01,"REVISAR","OK")))</pre>
+<p>Arrástrala hacia abajo y añade un formato condicional en rojo cuando el texto sea «REVISAR». Los tickets con varios tipos de IVA saldrán marcados: revísalos a mano.</p>
+
+<h2>Avisos</h2>
+<ul><li>Conserva siempre los originales.</li><li>Consulta con tu gestoría qué documentos te sirven para deducir el IVA.</li><li>Revisa los precios actuales de Make y de la API de OpenAI antes de empezar.</li></ul>
+<p><a href="../index.html">Inicio</a> · <a href="../privacidad.html">Privacidad</a></p>
+</body></html>
